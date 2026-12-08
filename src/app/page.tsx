@@ -2,23 +2,24 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
+import { additionalBooks } from "@/lib/additional-books";
 
 export const metadata: Metadata = {
   title: "ドリレオ — 志望校を狙い撃ち｜大学別特化型 問題集 & 無料診断",
   description:
-    "大学別に特化した問題集と無料Web診断で合格をつかみ取ろう。近畿大学の英語入試から対応中。",
+    "大学別に特化した問題集と無料Web診断で合格をつかみ取ろう。近畿大学・龍谷大学・日本大学の英語入試に対応。",
   alternates: { canonical: "https://drilleo.edore-edu.com" },
   openGraph: {
     title: "ドリレオ — 志望校を狙い撃ち｜大学別特化型 問題集 & 無料診断",
     description:
-      "大学別に特化した問題集と無料Web診断で合格をつかみ取ろう。近畿大学の英語入試から対応中。",
+      "大学別に特化した問題集と無料Web診断で合格をつかみ取ろう。近畿大学・龍谷大学・日本大学の英語入試に対応。",
   },
 };
 
 const faqItems = [
   {
     q: "ドリレオとはどんなサービスですか？",
-    a: "大学別に特化した問題集（書籍）と無料Web診断を組み合わせた受験対策サービスです。各大学の出題傾向を徹底的に分析し、本番と同じ形式のオリジナル問題を収録しています。現在は近畿大学の英語に対応しており、今後、関西大学・立命館大学なども順次対応予定です。",
+    a: "大学別に特化した問題集（書籍）と無料Web診断を組み合わせた受験対策サービスです。各大学の出題傾向を徹底的に分析し、本番と同じ形式のオリジナル問題を収録しています。現在は近畿大学・龍谷大学・日本大学の英語に対応しています。",
   },
   {
     q: "無料診断とは何ですか？",
@@ -34,7 +35,7 @@ const faqItems = [
   },
   {
     q: "現在対応している大学・科目は何ですか？",
-    a: "近畿大学の英語入試に対応しています。長文読解ドリル（全25回）と文法・語法ドリル（全20回）の2冊の書籍、および無料のスタートダッシュ診断をご利用いただけます。関西大学・立命館大学の英語についても準備中です。",
+    a: "近畿大学・龍谷大学・日本大学の英語入試に対応しています。近畿大学向けは2冊の問題集と無料診断、龍谷大学と日本大学向けはそれぞれ1冊の問題集をご用意しています。",
   },
 ];
 
@@ -221,7 +222,7 @@ export default function DrilleoTopPage() {
               </div>
               <h3 className="text-lg font-bold mb-2 text-text">志望校を選ぶ</h3>
               <p className="text-text-light text-sm leading-relaxed">
-                対応大学の中から自分の志望校を選びましょう。大学ごとに問題集・無料診断が用意されています。
+                対応大学の中から自分の志望校を選びましょう。大学別の問題集を確認できます。近畿大学向けには無料診断もあります。
               </p>
             </div>
             <div className="text-center">
@@ -426,56 +427,38 @@ export default function DrilleoTopPage() {
               </div>
             </Link>
 
-            {/* Coming Soon: 関西大学 */}
-            <div className="bg-white/60 rounded-xl border border-border/60 p-6 opacity-60">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden">
-                  <Image
-                    src="/images/kansai-emblem.jpg"
-                    alt="関西大学 校章"
-                    width={48}
-                    height={48}
-                    className="w-full h-full object-contain"
-                  />
+            {additionalBooks.map((book) => (
+              <Link
+                key={book.id}
+                href={`/books#${book.id}`}
+                className="group bg-white rounded-xl border border-border shadow-sm hover:shadow-lg hover:border-primary/30 transition-all p-6 block"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden">
+                    <Image
+                      src={`/images/${book.id}-emblem.webp`}
+                      alt={`${book.university}の校章`}
+                      width={48}
+                      height={48}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-text group-hover:text-primary transition">{book.university}</h3>
+                    <p className="text-xs text-text-light">英語</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-bold text-lg text-text-light">関西大学</h3>
-                  <p className="text-xs text-text-light">英語</p>
+                <p className="text-sm text-text-light mb-4">{book.summary}</p>
+                <div className="flex items-center gap-2">
+                  <span className="inline-block bg-success/10 text-success text-xs font-bold px-2.5 py-1 rounded-full">対応中</span>
+                  <span className="text-primary text-sm font-medium group-hover:translate-x-1 transition-transform inline-block">
+                    詳しく見る &rarr;
+                  </span>
                 </div>
-              </div>
-              <p className="text-sm text-text-light mb-4">
-                関大英語の傾向に特化した問題集を準備中です。
-              </p>
-              <span className="inline-block bg-bg-gray text-text-light text-xs font-bold px-2.5 py-1 rounded-full">
-                Coming Soon
-              </span>
-            </div>
-
-            {/* Coming Soon: 立命館大学 */}
-            <div className="bg-white/60 rounded-xl border border-border/60 p-6 opacity-60">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden">
-                  <Image
-                    src="/images/ritsumeikan-emblem.jpg"
-                    alt="立命館大学 校章"
-                    width={48}
-                    height={48}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg text-text-light">立命館大学</h3>
-                  <p className="text-xs text-text-light">英語</p>
-                </div>
-              </div>
-              <p className="text-sm text-text-light mb-4">
-                立命館英語の傾向に特化した問題集を準備中です。
-              </p>
-              <span className="inline-block bg-bg-gray text-text-light text-xs font-bold px-2.5 py-1 rounded-full">
-                Coming Soon
-              </span>
-            </div>
+              </Link>
+            ))}
           </div>
+          <p className="mt-6 text-center text-xs text-text-light">ドリレオは各大学から独立した受験対策サービスです。</p>
         </div>
       </section>
 
@@ -571,6 +554,9 @@ export default function DrilleoTopPage() {
             <Link href="/terms" className="hover:text-white transition">利用規約</Link>
             <Link href="/privacy" className="hover:text-white transition">プライバシーポリシー</Link>
           </div>
+          <p className="mb-2">
+            製作者：<a href="https://kazuyoshi.omotegawa.com/" className="underline underline-offset-2 hover:text-white transition">表川知由</a>
+          </p>
           <p>&copy; 2026 ドリレオ (Drilleo). All rights reserved.</p>
         </div>
       </footer>

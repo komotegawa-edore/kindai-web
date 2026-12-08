@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
+import { additionalBooks } from "@/lib/additional-books";
 
 export const metadata: Metadata = {
   title: "書籍一覧｜ドリレオ",
   description:
-    "ドリレオの書籍一覧。近畿大学の英語入試に特化した長文読解ドリル・文法・語法ドリルをラインナップ。",
+    "ドリレオの書籍一覧。近畿大学・龍谷大学・日本大学の英語入試対策問題集を紹介します。",
   alternates: { canonical: "https://drilleo.edore-edu.com/books" },
   openGraph: {
     title: "書籍一覧｜ドリレオ",
     description:
-      "ドリレオの書籍一覧。近畿大学の英語入試に特化した長文読解ドリル・文法・語法ドリルをラインナップ。",
+      "ドリレオの書籍一覧。近畿大学・龍谷大学・日本大学の英語入試対策問題集を紹介します。",
   },
 };
 
@@ -65,6 +66,17 @@ const jsonLd = [
           ],
         },
       },
+      ...additionalBooks.map((book, index) => ({
+        "@type": "ListItem",
+        position: index + 3,
+        item: {
+          "@type": "Book",
+          name: book.title,
+          description: book.description,
+          image: `https://drilleo.edore-edu.com/images/book-preview/${book.id}-cover.webp`,
+          sameAs: book.amazonUrl,
+        },
+      })),
     ],
   },
   {
@@ -248,6 +260,50 @@ export default function BooksPage() {
               </Link>
             </div>
           </div>
+
+          {additionalBooks.map((book) => (
+            <article id={book.id} key={book.id} className="scroll-mt-20 bg-white rounded-2xl border border-border shadow-sm overflow-hidden flex flex-col">
+              <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className="flex justify-center bg-bg-gray px-6 py-8 hover:bg-bg-gray/70 transition">
+                <Image
+                  src={`/images/book-preview/${book.id}-cover.webp`}
+                  alt={`${book.title}の表紙（Amazonの商品ページ）`}
+                  width={400}
+                  height={572}
+                  className="w-36 md:w-44 h-auto rounded-lg shadow-xl hover:scale-105 transition-transform"
+                />
+              </a>
+              <div className="p-6 flex flex-col flex-1">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="inline-block bg-success/10 text-success text-xs font-bold px-2.5 py-1 rounded-full">発売中</span>
+                </div>
+                <h2 className="text-xl font-bold text-text mb-3">{book.title}</h2>
+                <p className="text-sm text-text-light mb-3">{book.description}</p>
+                <ul className="text-sm text-text-light space-y-1.5 mb-4">
+                  {book.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="text-success font-bold mt-0.5">✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className="mt-auto bg-primary text-white font-bold text-sm px-6 py-3 rounded-lg hover:bg-primary-light transition text-center shadow-lg shadow-primary/25">
+                  Amazonで購入<span className="sr-only">（{book.university}の問題集）</span>
+                </a>
+                <details className="mt-3 rounded-lg border border-border px-3">
+                  <summary className="cursor-pointer py-3 text-sm font-medium text-primary">目次・問題・解説を見る</summary>
+                  <ul className="flex flex-wrap gap-x-4 pb-3">
+                    {book.samples.map((sample) => (
+                      <li key={sample.file}>
+                        <a className="inline-flex min-h-11 items-center text-sm text-primary underline" href={`/images/book-preview/${book.id}-${sample.file}.webp`} target="_blank" rel="noopener noreferrer">
+                          {sample.label}<span className="sr-only">（新しいタブで開く）</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -258,6 +314,9 @@ export default function BooksPage() {
             <Link href="/terms" className="hover:text-white transition">利用規約</Link>
             <Link href="/privacy" className="hover:text-white transition">プライバシーポリシー</Link>
           </div>
+          <p className="mb-2">
+            製作者：<a href="https://kazuyoshi.omotegawa.com/" className="underline underline-offset-2 hover:text-white transition">表川知由</a>
+          </p>
           <p>&copy; 2026 ドリレオ (Drilleo). All rights reserved.</p>
         </div>
       </footer>
