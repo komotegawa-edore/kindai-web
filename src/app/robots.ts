@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/catalog-seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/kindai/exam/"],
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: "https://drilleo.edore-edu.com/sitemap.xml",
   };
 }

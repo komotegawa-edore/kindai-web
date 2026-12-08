@@ -1,14 +1,19 @@
-import CatalogAmazonLink from "@/components/CatalogAmazonLink";
-import { Breadcrumbs } from "@/components/Catalog";
-import { bookPath, publicBooks } from "@/lib/catalog";
-import { catalogMetadata, siteUrl } from "@/lib/catalog-seo";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
 
-const book = publicBooks.find((entry) => entry.id === "kindai-reading")!;
-const path = bookPath(book);
-export const metadata = catalogMetadata(`${book.title}｜ドリレオ`, book.description, path, book.cover);
+export const metadata: Metadata = {
+  title: "近大英語 長文読解ドリル｜ドリレオ",
+  description:
+    "近畿大学の英語入試を徹底分析。本番と同じ形式の長文読解を全25回分収録。全問解説・全文和訳付き。無料スタートダッシュ診断も。",
+  alternates: { canonical: "https://drilleo.edore-edu.com/kindai" },
+  openGraph: {
+    title: "近大英語 長文読解ドリル｜ドリレオ",
+    description:
+      "近畿大学の英語入試を徹底分析。本番と同じ形式の長文読解を全25回分収録。全問解説・全文和訳付き。無料スタートダッシュ診断も。",
+  },
+};
 
 const faqItems = [
   {
@@ -56,13 +61,76 @@ const faqItems = [
 const jsonLd = [
   {
     "@context": "https://schema.org",
-    "@type": "Book",
-    name: book.title,
-    description: book.description,
-    url: new URL(path, siteUrl).href,
-    inLanguage: "ja",
-    image: book.cover && new URL(book.cover, siteUrl).href,
-    sameAs: book.amazon?.url,
+    "@type": "Product",
+    name: "近大英語 長文読解ドリル",
+    description:
+      "近畿大学の英語入試（一般入試・全学部統一試験）の大問VII（長文読解）に特化した演習テキスト。約400語の英語長文全25回収録。すべての問題に解答・解説・全文和訳付き。",
+    brand: { "@type": "Brand", name: "ドリレオ" },
+    image: "https://drilleo.edore-edu.com/images/book-preview/cover-front.png",
+    offers: [
+      {
+        "@type": "Offer",
+        name: "ペーパーバック版",
+        price: 1580,
+        priceCurrency: "JPY",
+        availability: "https://schema.org/InStock",
+        url: "https://www.amazon.co.jp/dp/B0GVMW86MN?&linkCode=ll2&tag=frontriver0b-22&linkId=f7bb7943e3d7a61495f83e9f2e956915&ref_=as_li_ss_tl",
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: "JP",
+          },
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: {
+              "@type": "QuantitativeValue",
+              minValue: 1,
+              maxValue: 2,
+              unitCode: "d",
+            },
+            transitTime: {
+              "@type": "QuantitativeValue",
+              minValue: 1,
+              maxValue: 3,
+              unitCode: "d",
+            },
+          },
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: 0,
+            currency: "JPY",
+          },
+        },
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "JP",
+          returnPolicyCategory:
+            "https://schema.org/MerchantReturnFiniteReturnWindow",
+          merchantReturnDays: 30,
+          returnMethod: "https://schema.org/ReturnByMail",
+          returnFees: "https://schema.org/FreeReturn",
+        },
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "ドリレオ",
+        item: "https://drilleo.edore-edu.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "近大英語 長文読解ドリル",
+        item: "https://drilleo.edore-edu.com/kindai",
+      },
+    ],
   },
   {
     "@context": "https://schema.org",
@@ -103,10 +171,6 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-5xl px-6 pt-5">
-        <Breadcrumbs items={[{ label: "書籍一覧", path: "/books" }, { label: book.title, path }]} />
-        <Link href="/universities/kindai" className="text-sm text-primary underline">近畿大学の英語入試対策ガイド</Link>
-      </div>
       {/* ヒーロー — 表紙メイン */}
       <section className="bg-gradient-to-br from-white via-white to-primary/5 overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 pt-12 pb-12 md:pt-20 md:pb-20">
@@ -136,11 +200,14 @@ export default function Home() {
                 購入者特典：全25回分のネイティブ音声付き
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                <CatalogAmazonLink bookId="kindai-reading" placement="legacy_book_hero"
+                <a
+                  href="https://www.amazon.co.jp/dp/B0GVMW86MN?&linkCode=ll2&tag=frontriver0b-22&linkId=f7bb7943e3d7a61495f83e9f2e956915&ref_=as_li_ss_tl"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-primary text-white font-bold px-8 py-3.5 rounded-lg hover:bg-primary-light transition text-center shadow-lg shadow-primary/25"
                 >
                   Amazonで購入
-                </CatalogAmazonLink>
+                </a>
                 <Link
                   href="/kindai/quiz"
                   className="border-2 border-accent text-accent font-bold px-8 py-3.5 rounded-lg hover:bg-accent/5 transition text-center"
@@ -170,7 +237,7 @@ export default function Home() {
                 </div>
 
                 {/* 表紙（メイン） */}
-                <CatalogAmazonLink bookId="kindai-reading" placement="legacy_book_cover" className="relative z-10 block hover:scale-105 transition-transform" style={{ perspective: "1000px" }}>
+                <a href="https://www.amazon.co.jp/dp/B0GVMW86MN?&linkCode=ll2&tag=frontriver0b-22&linkId=f7bb7943e3d7a61495f83e9f2e956915&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" className="relative z-10 block hover:scale-105 transition-transform" style={{ perspective: "1000px" }}>
                   <Image
                     src="/images/book-preview/cover-front.png"
                     alt="近大英語 長文読解ドリル 表紙"
@@ -187,7 +254,7 @@ export default function Home() {
                   <div className="absolute -bottom-3 -left-3 bg-primary text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg">
                     全問解説付き
                   </div>
-                </CatalogAmazonLink>
+                </a>
 
                 {/* 設問ページ（後ろ） */}
                 <div className="hidden md:block relative -ml-12 mb-10 z-0">
@@ -524,11 +591,14 @@ export default function Home() {
           <p className="text-lg text-white/80 mb-8">
             Amazonで好評発売中。ペーパーバック版（紙の書籍）をお届けします。
           </p>
-          <CatalogAmazonLink bookId="kindai-reading" placement="legacy_book_footer"
+          <a
+            href="https://www.amazon.co.jp/dp/B0GVMW86MN?&linkCode=ll2&tag=frontriver0b-22&linkId=f7bb7943e3d7a61495f83e9f2e956915&ref_=as_li_ss_tl"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition"
           >
             Amazonで購入する
-          </CatalogAmazonLink>
+          </a>
         </div>
       </section>
 

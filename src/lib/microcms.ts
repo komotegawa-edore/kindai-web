@@ -41,11 +41,10 @@ const noCache = { cache: "no-store" as RequestCache };
 export async function getBlogList(
   limit = 20,
   offset = 0,
-  categoryId?: string,
 ): Promise<MicroCMSListResponse<Blog>> {
   return getClient().getList<Blog>({
     endpoint: "blogs",
-    queries: { limit, offset, orders: "-publishedAt", filters: categoryId ? `category[equals]${categoryId}` : undefined },
+    queries: { limit, offset, orders: "-publishedAt" },
     customRequestInit: noCache,
   });
 }

@@ -1,19 +1,34 @@
 import type { MetadataRoute } from "next";
-import { bookPath, publicBooks, publicUniversities, universityPath } from "@/lib/catalog";
-import { siteUrl } from "@/lib/catalog-seo";
 import { getBlogSlugsForSitemap } from "@/lib/microcms";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = siteUrl;
+  const baseUrl = "https://drilleo.edore-edu.com";
 
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: new URL("/", baseUrl).href,
+      url: baseUrl,
+      lastModified: "2026-03-30",
       changeFrequency: "monthly",
       priority: 1.0,
     },
-    ...["/universities", "/books", ...publicUniversities.map(universityPath), ...publicBooks.map(bookPath)]
-      .map((path) => ({ url: new URL(path, baseUrl).href })),
+    {
+      url: `${baseUrl}/kindai`,
+      lastModified: "2026-03-31",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/kindai-bunpou`,
+      lastModified: "2026-03-31",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/books`,
+      lastModified: "2026-03-31",
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     {
       url: `${baseUrl}/kindai/quiz`,
       lastModified: "2026-03-30",

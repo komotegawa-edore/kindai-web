@@ -1,14 +1,19 @@
-import CatalogAmazonLink from "@/components/CatalogAmazonLink";
-import { Breadcrumbs } from "@/components/Catalog";
-import { bookPath, publicBooks } from "@/lib/catalog";
-import { catalogMetadata, siteUrl } from "@/lib/catalog-seo";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
 
-const book = publicBooks.find((entry) => entry.id === "kindai-grammar")!;
-const path = bookPath(book);
-export const metadata = catalogMetadata(`${book.title}｜ドリレオ`, book.description, path, book.cover);
+export const metadata: Metadata = {
+  title: "近大英語 文法・語法ドリル｜ドリレオ",
+  description:
+    "近畿大学の英語入試 大問III〜VIに完全特化。文法・語法・同意文・語彙・整序英作文を全20回分収録。全問解説付き。",
+  alternates: { canonical: "https://drilleo.edore-edu.com/kindai-bunpou" },
+  openGraph: {
+    title: "近大英語 文法・語法ドリル｜ドリレオ",
+    description:
+      "近畿大学の英語入試 大問III〜VIに完全特化。文法・語法・同意文・語彙・整序英作文を全20回分収録。全問解説付き。",
+  },
+};
 
 const faqItems = [
   {
@@ -48,13 +53,76 @@ const faqItems = [
 const jsonLd = [
   {
     "@context": "https://schema.org",
-    "@type": "Book",
-    name: book.title,
-    description: book.description,
-    url: new URL(path, siteUrl).href,
-    inLanguage: "ja",
-    image: book.cover && new URL(book.cover, siteUrl).href,
-    sameAs: book.amazon?.url,
+    "@type": "Product",
+    name: "近大英語 文法・語法ドリル",
+    description:
+      "近畿大学の英語入試 大問III〜VIに完全特化。文法・語法・同意文・語彙・整序英作文を全20回分収録。",
+    brand: { "@type": "Brand", name: "ドリレオ" },
+    image: "https://drilleo.edore-edu.com/images/book-preview/cover-bunpou.jpg",
+    offers: [
+      {
+        "@type": "Offer",
+        name: "ペーパーバック版",
+        price: 1580,
+        priceCurrency: "JPY",
+        availability: "https://schema.org/InStock",
+        url: "https://www.amazon.co.jp/dp/B0GVRG65V3?&linkCode=ll2&tag=frontriver0b-22&linkId=2459913aee4afeea5353a161603a4afd&ref_=as_li_ss_tl",
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: "JP",
+          },
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: {
+              "@type": "QuantitativeValue",
+              minValue: 1,
+              maxValue: 2,
+              unitCode: "d",
+            },
+            transitTime: {
+              "@type": "QuantitativeValue",
+              minValue: 1,
+              maxValue: 3,
+              unitCode: "d",
+            },
+          },
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: 0,
+            currency: "JPY",
+          },
+        },
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "JP",
+          returnPolicyCategory:
+            "https://schema.org/MerchantReturnFiniteReturnWindow",
+          merchantReturnDays: 30,
+          returnMethod: "https://schema.org/ReturnByMail",
+          returnFees: "https://schema.org/FreeReturn",
+        },
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "ドリレオ",
+        item: "https://drilleo.edore-edu.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "近大英語 文法・語法ドリル",
+        item: "https://drilleo.edore-edu.com/kindai-bunpou",
+      },
+    ],
   },
   {
     "@context": "https://schema.org",
@@ -108,10 +176,6 @@ export default function KindaiBunpouPage() {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-5xl px-6 pt-5">
-        <Breadcrumbs items={[{ label: "書籍一覧", path: "/books" }, { label: book.title, path }]} />
-        <Link href="/universities/kindai" className="text-sm text-primary underline">近畿大学の英語入試対策ガイド</Link>
-      </div>
       {/* ヒーロー */}
       <section className="bg-gradient-to-br from-white via-white to-primary/5 overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 pt-12 pb-12 md:pt-20 md:pb-20">
@@ -135,11 +199,14 @@ export default function KindaiBunpouPage() {
                 基礎点を確実にスコアアップ。
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                <CatalogAmazonLink bookId="kindai-grammar" placement="legacy_book_hero"
+                <a
+                  href="https://www.amazon.co.jp/dp/B0GVRG65V3?&linkCode=ll2&tag=frontriver0b-22&linkId=2459913aee4afeea5353a161603a4afd&ref_=as_li_ss_tl"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-primary text-white font-bold px-8 py-3.5 rounded-lg hover:bg-primary-light transition text-center shadow-lg shadow-primary/25"
                 >
                   Amazonで購入
-                </CatalogAmazonLink>
+                </a>
                 <Link
                   href="/kindai"
                   className="border-2 border-primary text-primary font-bold px-8 py-3.5 rounded-lg hover:bg-primary/5 transition text-center"
@@ -155,7 +222,7 @@ export default function KindaiBunpouPage() {
               <div className="absolute w-44 h-44 bg-accent/5 rounded-full bottom-0 -left-8" />
 
               <div className="relative z-10">
-                <CatalogAmazonLink bookId="kindai-grammar" placement="legacy_book_cover" className="relative block hover:scale-105 transition-transform" style={{ perspective: "1000px" }}>
+                <a href="https://www.amazon.co.jp/dp/B0GVRG65V3?&linkCode=ll2&tag=frontriver0b-22&linkId=2459913aee4afeea5353a161603a4afd&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" className="relative block hover:scale-105 transition-transform" style={{ perspective: "1000px" }}>
                   <Image
                     src="/images/book-preview/cover-bunpou.jpg"
                     alt="近大英語 文法・語法ドリル 表紙"
@@ -171,7 +238,7 @@ export default function KindaiBunpouPage() {
                   <div className="absolute -bottom-3 -left-3 bg-primary text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg">
                     大問III〜VI
                   </div>
-                </CatalogAmazonLink>
+                </a>
               </div>
             </div>
           </div>
@@ -448,11 +515,14 @@ export default function KindaiBunpouPage() {
           <p className="text-lg text-white/80 mb-8">
             Amazonで好評発売中。ペーパーバック版（紙の書籍）をお届けします。
           </p>
-          <CatalogAmazonLink bookId="kindai-grammar" placement="legacy_book_footer"
+          <a
+            href="https://www.amazon.co.jp/dp/B0GVRG65V3?&linkCode=ll2&tag=frontriver0b-22&linkId=2459913aee4afeea5353a161603a4afd&ref_=as_li_ss_tl"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition"
           >
             Amazonで購入する
-          </CatalogAmazonLink>
+          </a>
           <p className="text-white/60 text-sm mt-6">
             長文読解ドリルとセットで使うとさらに効果的です
           </p>
