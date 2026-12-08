@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, MouseEvent } from "react";
-import { ga4Id } from "@/lib/analytics-config";
+import { amazonClickOptOutCookie, ga4Id } from "@/lib/analytics-config";
 
 type Props = Pick<ComponentPropsWithoutRef<"a">, "children" | "className"> & {
   book: { id: string; title: string; university: string; amazonUrl: string; asin: string };
@@ -11,6 +11,7 @@ type Props = Pick<ComponentPropsWithoutRef<"a">, "children" | "className"> & {
 export default function BookAmazonLink({ book, placement, ...props }: Props) {
   function track(event: MouseEvent<HTMLAnchorElement>) {
     if (!ga4Id || event.defaultPrevented) return;
+    if (document.cookie.split(";").some((cookie) => cookie.trim() === `${amazonClickOptOutCookie}=1`)) return;
     const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
     analytics.gtag?.("event", "amazon_purchase_click", {
       book_id: `${book.id}-english`,
