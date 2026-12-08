@@ -1,5 +1,6 @@
 "use client";
 
+import CatalogAmazonLink from "@/components/CatalogAmazonLink";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -185,14 +186,11 @@ export default function TokutenSlugPage() {
           <p className="text-text-light text-sm mb-4">
             Amazonレビューにご感想をお寄せいただけると大変励みになります。
           </p>
-          <a
-            href="https://www.amazon.co.jp/dp/B0GVMW86MN?&linkCode=ll2&tag=frontriver0b-22&linkId=f7bb7943e3d7a61495f83e9f2e956915&ref_=as_li_ss_tl"
-            target="_blank"
-            rel="noopener noreferrer"
+          <CatalogAmazonLink bookId="kindai-reading" placement="bonus_cta"
             className="inline-block bg-accent text-white font-bold px-6 py-2.5 rounded-lg hover:bg-accent-light transition text-sm"
           >
             Amazonでレビューを書く
-          </a>
+          </CatalogAmazonLink>
         </div>
 
         {/* クロスセルバナー */}
