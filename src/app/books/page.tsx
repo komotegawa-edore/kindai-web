@@ -1,3 +1,4 @@
+import BookAmazonLink from "@/components/BookAmazonLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -264,7 +265,7 @@ export default function BooksPage() {
 
           {additionalBooks.map((book) => (
             <article id={book.id} key={book.id} className="scroll-mt-20 bg-white rounded-2xl border border-border shadow-sm overflow-hidden flex flex-col">
-              <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className="flex justify-center bg-bg-gray px-6 py-8 hover:bg-bg-gray/70 transition">
+              <BookAmazonLink book={book} placement="list_cover" className="flex justify-center bg-bg-gray px-6 py-8 hover:bg-bg-gray/70 transition">
                 <Image
                   src={`/images/book-preview/${book.id}-cover.webp`}
                   alt={`${book.title}の表紙（Amazonの商品ページ）`}
@@ -272,7 +273,7 @@ export default function BooksPage() {
                   height={572}
                   className="w-36 md:w-44 h-auto rounded-lg shadow-xl hover:scale-105 transition-transform"
                 />
-              </a>
+              </BookAmazonLink>
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="inline-block bg-success/10 text-success text-xs font-bold px-2.5 py-1 rounded-full">発売中</span>
@@ -287,9 +288,9 @@ export default function BooksPage() {
                     </li>
                   ))}
                 </ul>
-                <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className="mt-auto bg-primary text-white font-bold text-sm px-6 py-3 rounded-lg hover:bg-primary-light transition text-center shadow-lg shadow-primary/25">
+                <BookAmazonLink book={book} placement="list_purchase" className="mt-auto bg-primary text-white font-bold text-sm px-6 py-3 rounded-lg hover:bg-primary-light transition text-center shadow-lg shadow-primary/25">
                   Amazonで購入<span className="sr-only">（{book.university}の問題集）</span>
-                </a>
+                </BookAmazonLink>
                 <Link href={`/${book.id}`} className="mt-3 text-center text-sm text-accent font-medium hover:underline">
                   詳細ページを見る &rarr;<span className="sr-only">（{book.university}）</span>
                 </Link>

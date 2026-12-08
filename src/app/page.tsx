@@ -116,7 +116,10 @@ export default function DrilleoTopPage() {
                 各大学の出題傾向を徹底分析し、本番と同じ形式のオリジナル問題を収録。
                 書籍で繰り返し演習し、無料診断で弱点を把握。合格をつかみ取ろう。
               </p>
-              <p className="mt-4 text-sm font-medium text-text">ドリレオの問題集は累計100冊以上販売</p>
+              <p className="mt-5 inline-flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 rounded-xl border border-primary/15 bg-primary/5 px-4 py-2.5 text-primary">
+                <span className="text-sm font-bold text-text">シリーズ累計販売</span>
+                <strong className="text-2xl leading-none sm:text-3xl">100<span className="text-base">冊以上</span></strong>
+              </p>
             </div>
             <div className="md:w-1/2 flex justify-center items-end gap-4">
               {/* 書籍表紙: 長文読解ドリル */}

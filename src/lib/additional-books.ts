@@ -30,6 +30,7 @@ export const additionalBooks = [
       "大問I〜IVを各5セット、70分の実戦演習を3回収録（全280問）",
       "全問に解説付き。長文16題と会話文には和訳を収録",
     ],
+    asin: "B0HQPFBMLX",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HQPFBMLX",
     samples: [
       { file: "contents", label: "目次" },
@@ -77,6 +78,7 @@ export const additionalBooks = [
       "形式別演習は各大問5セット。60分の実戦演習は第1期型2回・第2期型1回",
       "全360解答欄。全問に解説付きで、読解・会話などは全文和訳を収録",
     ],
+    asin: "B0HQP7D9SP",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HQP7D9SP",
     samples: [
       { file: "contents", label: "目次" },

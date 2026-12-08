@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
+import { ga4Id } from "@/lib/analytics-config";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,7 +56,20 @@ export default function RootLayout({
       lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col overflow-x-hidden">{children}</body>
+      <body className="min-h-screen flex flex-col overflow-x-hidden">
+        {children}
+        {ga4Id && (
+          <>
+            <Script id="drilleo-ga4">
+              {`window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', '${ga4Id}');`}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+          </>
+        )}
+      </body>
     </html>
   );
 }

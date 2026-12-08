@@ -1,3 +1,4 @@
+import BookAmazonLink from "@/components/BookAmazonLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -89,7 +90,7 @@ export default function UniversityBookPage({ book }: { book: Book }) {
               </h1>
               <p className="text-base md:text-lg text-text-light mb-8">{book.description}</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className={purchaseClass}>Amazonで購入</a>
+                <BookAmazonLink book={book} placement="detail_hero" className={purchaseClass}>Amazonで購入</BookAmazonLink>
                 <a href="#preview" className="border-2 border-accent text-accent font-bold px-8 py-3.5 rounded-lg hover:bg-accent/5 transition text-center">試し読みを見る</a>
               </div>
             </div>
@@ -99,11 +100,11 @@ export default function UniversityBookPage({ book }: { book: Book }) {
               <div className="relative flex items-end">
                 <Image src={imagePath(book, "questions")} alt="" aria-hidden="true" width={400} height={572}
                   className="hidden lg:block w-36 h-auto -mr-16 mb-6 -rotate-6 rounded shadow-lg border border-border/50" />
-                <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 hover:scale-105 transition-transform">
+                <BookAmazonLink book={book} placement="detail_cover" className="relative z-10 hover:scale-105 transition-transform">
                   <Image src={imagePath(book, "cover")} alt={`${book.shortTitle}の表紙（Amazonの商品ページ）`} width={400} height={572}
                     sizes="(min-width: 1024px) 288px, (min-width: 768px) 256px, 208px"
                     className="w-52 md:w-64 lg:w-72 h-auto rounded-lg shadow-2xl" preload />
-                </a>
+                </BookAmazonLink>
                 <Image src={imagePath(book, "solution")} alt="" aria-hidden="true" width={400} height={572}
                   className="hidden lg:block w-32 h-auto -ml-12 mb-10 rotate-4 rounded shadow-lg border border-border/50" />
               </div>
@@ -197,8 +198,8 @@ export default function UniversityBookPage({ book }: { book: Book }) {
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">書籍を購入する</h2>
           <p className="text-white/90 mb-8">Amazonでペーパーバック版を販売しています。</p>
-          <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer"
-            className="inline-block bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition">Amazonで購入する</a>
+          <BookAmazonLink book={book} placement="detail_footer"
+            className="inline-block bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition">Amazonで購入する</BookAmazonLink>
         </div>
       </section>
 
