@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { additionalBooks } from "@/lib/additional-books";
 import { getBlogSlugsForSitemap } from "@/lib/microcms";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...additionalBooks.map((book) => ({ url: `${baseUrl}/${book.id}` })),
     {
       url: `${baseUrl}/books`,
       lastModified: "2026-03-31",

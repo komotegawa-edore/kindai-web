@@ -75,6 +75,7 @@ const jsonLd = [
           description: book.description,
           image: `https://drilleo.edore-edu.com/images/book-preview/${book.id}-cover.webp`,
           sameAs: book.amazonUrl,
+          url: `https://drilleo.edore-edu.com/${book.id}`,
         },
       })),
     ],
@@ -289,6 +290,9 @@ export default function BooksPage() {
                 <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer" className="mt-auto bg-primary text-white font-bold text-sm px-6 py-3 rounded-lg hover:bg-primary-light transition text-center shadow-lg shadow-primary/25">
                   Amazonで購入<span className="sr-only">（{book.university}の問題集）</span>
                 </a>
+                <Link href={`/${book.id}`} className="mt-3 text-center text-sm text-accent font-medium hover:underline">
+                  詳細ページを見る &rarr;<span className="sr-only">（{book.university}）</span>
+                </Link>
                 <details className="mt-3 rounded-lg border border-border px-3">
                   <summary className="cursor-pointer py-3 text-sm font-medium text-primary">目次・問題・解説を見る</summary>
                   <ul className="flex flex-wrap gap-x-4 pb-3">

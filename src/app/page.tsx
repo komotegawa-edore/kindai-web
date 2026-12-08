@@ -116,6 +116,7 @@ export default function DrilleoTopPage() {
                 各大学の出題傾向を徹底分析し、本番と同じ形式のオリジナル問題を収録。
                 書籍で繰り返し演習し、無料診断で弱点を把握。合格をつかみ取ろう。
               </p>
+              <p className="mt-4 text-sm font-medium text-text">ドリレオの問題集は累計100冊以上販売</p>
             </div>
             <div className="md:w-1/2 flex justify-center items-end gap-4">
               {/* 書籍表紙: 長文読解ドリル */}
@@ -382,7 +383,7 @@ export default function DrilleoTopPage() {
       </section>
 
       {/* 対応大学 */}
-      <section className="py-16 md:py-24">
+      <section id="universities" className="scroll-mt-20 py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-text">
             対応大学
@@ -430,7 +431,7 @@ export default function DrilleoTopPage() {
             {additionalBooks.map((book) => (
               <Link
                 key={book.id}
-                href={`/books#${book.id}`}
+                href={`/${book.id}`}
                 className="group bg-white rounded-xl border border-border shadow-sm hover:shadow-lg hover:border-primary/30 transition-all p-6 block"
               >
                 <div className="flex items-center gap-3 mb-4">
